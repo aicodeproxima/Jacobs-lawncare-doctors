@@ -1,161 +1,34 @@
-# 🌿 Jacob's Lawn Care Doctors
+# Jacobs Lawn Care Doctors
 
-A premium, modern landscaping website for Newport News, VA with smooth scroll animations, quote forms, and full mobile responsiveness.
+Source for the Next.js site at `www.jacobslawncaredoctors.com`. It includes the home, contact, gallery, reviews and privacy pages, service and service-area pages, and the reviews API. The public gallery photos are bundled in `public/`. The archived dashboard and booking source is under `src/app/_archived_*` and has no public routes.
 
-![Website Preview](./public/hero_lawn_house.jpg)
+## Run on your computer
 
-## ✨ Features
+Use Node.js 24 and npm. Copy `.env.example` to `.env.local`, fill in the integrations you want to use, then run:
 
-- 🎨 **Premium Design** - Deep forest green & gold color palette
-- 📱 **Fully Responsive** - Works perfectly on mobile, tablet, desktop
-- ✨ **Smooth Animations** - GSAP scroll-triggered animations
-- 📝 **Quote Form** - Integrated contact form in hero section
-- 🖼️ **Gallery Section** - Accordion-style services showcase
-- ⚡ **Fast Performance** - Vite + React optimized build
-- 🔒 **SSL Ready** - HTTPS enabled
-
-## 🚀 Quick Deploy Options
-
-### Option 1: Vercel (Recommended - 1 Click)
-
-1. **Push to GitHub first:**
-   ```bash
-   # Create a new GitHub repo named "jacobs-lawn-care-doctors"
-   # Then run these commands:
-   git init
-   git add .
-   git commit -m "Initial commit"
-   git branch -M main
-   git remote add origin https://github.com/YOUR_USERNAME/jacobs-lawn-care-doctors.git
-   git push -u origin main
-   ```
-
-2. **Deploy to Vercel:**
-   - Go to [vercel.com/new](https://vercel.com/new)
-   - Import your GitHub repository
-   - Click **Deploy**
-   - Done! 🎉
-
-### Option 2: Netlify (Drag & Drop)
-
-1. **Build the project:**
-   ```bash
-   npm run build
-   ```
-
-2. **Go to [netlify.com](https://netlify.com)**
-
-3. **Drag the `dist` folder** onto the dashboard
-
-4. **Your site is live instantly!**
-
-### Option 3: Command Line
-
-```bash
-# Install Vercel CLI (one time)
-npm install -g vercel
-
-# Login to Vercel (one time)
-vercel login
-
-# Deploy
-npm run deploy
-```
-
-## 📁 Project Structure
-
-```
-├── public/              # Static images & assets
-│   ├── hero_lawn_house.jpg
-│   ├── garden_flowers_wide.jpg
-│   └── ... (12 total images)
-├── src/
-│   ├── components/      # Navigation, Footer
-│   ├── sections/        # Hero, Services, etc.
-│   ├── App.tsx          # Main app component
-│   └── index.css        # Global styles
-├── dist/                # Built files (auto-generated)
-├── vercel.json          # Vercel configuration
-├── package.json         # Dependencies
-└── DEPLOY.md            # Detailed deployment guide
-```
-
-## 🛠️ Local Development
-
-```bash
-# Install dependencies
-npm install
-
-# Start dev server
+```sh
+npm ci
 npm run dev
-
-# Build for production
-npm run build
-
-# Preview production build
-npm run preview
 ```
 
-## 🌐 Custom Domain Setup
+Open `http://localhost:3001`. For a production build, run `npm run build` followed by `npm start`. The production server defaults to port 3000 and supports the dynamic reviews API and Next.js image optimization.
 
-### Vercel:
-1. Go to Project Settings → Domains
-2. Add your domain (e.g., `jacobslawncare.com`)
-3. Update DNS records as instructed
-4. SSL certificate is automatic!
+## Deploy to your own hosting
 
-### Netlify:
-1. Site Settings → Domain Management
-2. Add custom domain
-3. Configure DNS
+On Vercel, import this repository into the client's account. Use the **Next.js** framework preset, the repository root and Node.js 24. Set the environment variables before the first build. On another Node.js host, use `npm ci`, `npm run build` and `npm start`, with HTTPS in front of the application. Keep `public/` with the application.
 
-## 📊 Website Sections
+| Variable | Purpose |
+| --- | --- |
+| `NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY` | Required for both public quote forms. Use a Web3Forms key that delivers to the client's inbox. The key is browser-visible. |
+| `NEXT_PUBLIC_NTFY_TOPIC` | Optional phone alerts for quote submissions. Use a topic the client subscribes to. It is browser-visible. |
+| `GOOGLE_PLACES_API_KEY` and `GOOGLE_PLACE_ID` | Server-side Places API (New) configuration for live Google reviews. The production reviews endpoint currently serves bundled fallback reviews. For the same review content, leave the API key empty. |
+| `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Client's Supabase project URL and publishable or legacy anon key for the archived booking and dashboard code. The current public forms and gallery work without Supabase. |
+| `SUPABASE_SERVICE_ROLE_KEY` | Server-only credential for the archived Supabase admin helper, if used. |
 
-1. **Hero** - Headline + Quote Form
-2. **Curb Appeal** - Full-bleed statement
-3. **We're Local** - Trust card
-4. **Residential Specialists** - Target audience
-5. **Easy Booking** - Process highlight
-6. **Dependable** - Reliability message
-7. **Satisfaction** - Guarantee
-8. **Services** - 25+ services in accordion
-9. **Footer** - Contact info & links
+`NEXT_PUBLIC_` variables are included at build time. Rebuild after changing them. The live site has canonical URLs, sitemap and structured data for `jacobslawncaredoctors.com`. Keep that domain when taking over hosting. For a permanent move to a different domain, update those URLs in the app before indexing the new site.
 
-## 🎨 Color Palette
+See the [Supabase restore guide](supabase/README.md) if taking over the historical backend. Before switching DNS, open the new deployment on desktop and mobile, confirm the gallery and reviews render, and send a test quote from both forms to the client's configured inbox and phone. Then add the apex and `www` domains to the new host and update DNS using the records provided by that host.
 
-| Color | Hex | Usage |
-|-------|-----|-------|
-| Forest Green | `#0B3A2E` | Primary background |
-| Sage White | `#F4F7F5` | Light sections |
-| Antique Gold | `#D9A84A` | Accents, CTAs |
-| Cream | `#F6F7F5` | Text |
+## Production source
 
-## 🔧 Tech Stack
-
-- **Framework:** React + Vite
-- **Styling:** Tailwind CSS
-- **Animations:** GSAP + ScrollTrigger
-- **Icons:** Lucide React
-- **Fonts:** Cormorant Garamond + Inter
-
-## 📱 Mobile Optimized
-
-- Touch-friendly navigation
-- Responsive typography
-- Sticky call button
-- Accordion services menu
-- Optimized images
-
-## 🆘 Need Help?
-
-- **Vercel Docs:** [vercel.com/docs](https://vercel.com/docs)
-- **React Docs:** [react.dev](https://react.dev)
-- **Tailwind Docs:** [tailwindcss.com](https://tailwindcss.com)
-
-## 📄 License
-
-Private - For Jacob's Lawn Care Doctors
-
----
-
-**Built with ❤️ for Newport News, VA**
+The June 26, 2026 production deployment `dpl_ihgzjimZNC74XyeDDVAueHG4f9Ly` was uploaded via Vercel CLI with no associated Git SHA. The recovered archive matched all 233 source-file hashes listed by Vercel. The runtime source and assets are from that upload. The handoff moves quote delivery settings into environment variables, encodes notification headers containing Unicode, reveals gallery images that finished loading before hydration, and adds hosting and database restore instructions. It excludes local tooling, screenshots, contracts and unused backup copies.

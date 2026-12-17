@@ -1,0 +1,15 @@
+{
+  "name": "Jacobs Lawn Care Doctors",
+  "short_name": "Jacobs Lawn Care",
+  "description": "Professional lawn care, landscaping, and hardscaping in Newport News, VA",
+  "icons": [
+    { "src": "/favicon.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ],
+  "theme_color": "#0B3A2E",
+  "background_color": "#F5F0E8",
+  "display": "standalone",
+  "start_url": "/",
+  "scope": "/",
+  "lang": "en-US",
+  "categories": ["business", "lifestyle"]
+}
